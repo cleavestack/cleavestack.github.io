@@ -29,7 +29,7 @@
     While it is "", every booking button stays a mailto to hello@cleavestack.com.
     Once it is set, the official Cal.com popup embed (app.cal.com/embed/embed.js) loads and opens on click.
   -->
-  <script>window.CAL_LINK = "";</script>
+  <script>window.CAL_LINK = "ivan-ball-llovera/architecture-call";</script>
 
 <style>
   @font-face {
@@ -363,6 +363,10 @@
       el.setAttribute("data-cal-link", link);
       el.setAttribute("data-cal-namespace", ns);
       el.setAttribute("data-cal-config", config);
+      // The embed opens its popup from a document-level click listener but does not cancel the
+      // anchor's own navigation, so without this the page leaves for cal.com. The href stays as the
+      // fallback when scripts are blocked.
+      el.addEventListener("click", function (e) { e.preventDefault(); });
     });
     // Official Cal.com embed loader (app.cal.com/embed/embed.js), popup on element click.
     (function (C, A, L) { var p = function (a, ar) { a.q.push(ar); }; var d = C.document; C.Cal = C.Cal || function () { var cal = C.Cal; var ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { var api = function () { p(api, arguments); }; var namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
