@@ -6,13 +6,13 @@
   <meta name="theme-color" content="#EEEBE5" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#10151D" media="(prefers-color-scheme: dark)">
   <title>Cleavestack: build as one, ship as many</title>
-  <meta name="description" content="Cleavestack is the .NET framework and architecture practice for building a modular monolith now and extracting microservices later, without a rewrite.">
+  <meta name="description" content="Every feature takes longer than the last until the structure is enforced. Cleavestack is the .NET framework and architecture practice for a modular monolith whose boundaries fail the build, built to split into microservices later without a rewrite.">
   <link rel="canonical" href="https://cleavestack.com/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect x='64' y='88' width='168' height='168' rx='20' fill='%232E3A48'/%3E%3Crect x='64' y='280' width='168' height='168' rx='20' fill='%232E3A48'/%3E%3Crect x='256' y='280' width='168' height='168' rx='20' fill='%232E3A48'/%3E%3Crect x='304' y='40' width='168' height='168' rx='20' fill='%23D64C24'/%3E%3C/svg%3E">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Cleavestack">
   <meta property="og:title" content="Cleavestack: build as one, ship as many">
-  <meta property="og:description" content="The .NET framework and architecture practice for building a modular monolith now and extracting microservices later, without a rewrite.">
+  <meta property="og:description" content="Every feature takes longer than the last until the structure is enforced. A .NET modular monolith whose boundaries fail the build, built to split into services later without a rewrite.">
   <meta property="og:url" content="https://cleavestack.com/">
   <meta property="og:image" content="https://cleavestack.com/assets/brand/og-image-1200x630.png">
   <meta property="og:image:width" content="1200">
@@ -61,6 +61,10 @@
     --line: #D5D0C5;
     --kerf: #D64C24;
     --kerf-soft: rgba(214, 76, 36, 0.14);
+    /* small orange text and button fills: the brand orange is under 4.5:1 on the light ground (WCAG AA), so text uses a deeper step; fills and large type keep --kerf */
+    --kerf-text: #A93A18;
+    --kerf-btn: #A93A18;
+    --on-kerf: #FFF7F2;
     --moss: #35695E;
     --card-shadow: 0 1px 2px rgba(26, 34, 46, 0.06), 0 8px 24px rgba(26, 34, 46, 0.05);
   }
@@ -74,6 +78,9 @@
       --line: #2A3444;
       --kerf: #F06A42;
       --kerf-soft: rgba(240, 106, 66, 0.16);
+      --kerf-text: #F5845F;
+      --kerf-btn: #F06A42;
+      --on-kerf: #10151D;
       --moss: #5FA184;
       --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
     }
@@ -123,7 +130,7 @@
   .eyebrow {
     font-family: 'JetBrains Mono E', monospace;
     font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase;
-    color: var(--kerf); margin: 0 0 18px;
+    color: var(--kerf-text); margin: 0 0 18px;
   }
   h1 {
     font-size: clamp(2.4rem, 5.4vw, 3.7rem);
@@ -139,7 +146,7 @@
     font-weight: 650; font-size: 0.95rem; text-decoration: none;
     border: 1px solid transparent;
   }
-  .btn-primary { background: var(--kerf); color: #FFF7F2; }
+  .btn-primary { background: var(--kerf-btn); color: var(--on-kerf); }
   .btn-primary:hover { filter: brightness(1.07); }
   .btn-ghost { border-color: var(--line); color: var(--ink); background: transparent; }
   .btn-ghost:hover { border-color: var(--muted); }
@@ -200,7 +207,7 @@
   .card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
   .card .k {
     font-family: 'JetBrains Mono E', monospace; font-size: 0.72rem;
-    letter-spacing: 0.12em; text-transform: uppercase; color: var(--kerf);
+    letter-spacing: 0.12em; text-transform: uppercase; color: var(--kerf-text);
     display: block; margin-bottom: 12px;
   }
 
@@ -230,7 +237,7 @@
   .how-copy p { color: var(--muted); margin: 0 0 22px; font-size: 0.97rem; }
   .how-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 18px; }
   .how-steps li { display: flex; gap: 14px; align-items: baseline; }
-  .how-steps .mono { color: var(--kerf); font-size: 0.8rem; flex: 0 0 auto; }
+  .how-steps .mono { color: var(--kerf-text); font-size: 0.8rem; flex: 0 0 auto; }
 
   /* ---------- offers ---------- */
   .offer .price {
@@ -241,7 +248,7 @@
   .offer.lead .badge {
     display: inline-block; font-family: 'JetBrains Mono E', monospace;
     font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase;
-    background: var(--kerf-soft); color: var(--kerf);
+    background: var(--kerf-soft); color: var(--kerf-text);
     padding: 3px 8px; border-radius: 4px; margin-bottom: 12px;
   }
 
@@ -257,6 +264,42 @@
   .oss-facts li { display: flex; gap: 10px; align-items: baseline; }
   .oss-facts .tick { color: var(--moss); font-weight: 700; }
 
+  /* ---------- pain (cool and desaturated on purpose: the orange arrives with the answer) ---------- */
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
+  .pain-list { list-style: none; margin: 34px 0 40px; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .pain-list li {
+    border-left: 3px solid var(--muted); padding: 6px 0 6px 18px;
+    font-size: 1.12rem; font-weight: 650; line-height: 1.4;
+  }
+  .bridge { margin: 0; font-size: clamp(1.25rem, 2.4vw, 1.6rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.3; text-wrap: balance; }
+  .bridge .b-tests { color: var(--muted); }
+  .bridge .b-mmca { color: var(--kerf); }
+
+  /* a pillar opens on the symptom it answers, struck through */
+  .card .struck { margin: 0 0 14px; font-size: 0.86rem; color: var(--muted); line-height: 1.4; }
+  .card .struck s { text-decoration-color: var(--kerf); text-decoration-thickness: 2px; }
+
+  /* ---------- failure modes, closed in code ---------- */
+  .fail-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .fail {
+    background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--kerf);
+    border-radius: 10px; padding: 20px 18px; box-shadow: var(--card-shadow);
+  }
+  .fail .k {
+    font-family: 'JetBrains Mono E', monospace; font-size: 0.7rem;
+    letter-spacing: 0.12em; text-transform: uppercase; color: var(--kerf-text);
+    display: block; margin-bottom: 10px;
+  }
+  .fail h3 { margin: 0 0 8px; font-size: 1rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.3; }
+  .fail p { margin: 0; color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
+  .fail-more { margin: 26px 0 0; font-size: 0.95rem; }
+  .fail-more a { color: var(--kerf-text); font-weight: 650; }
+  @media (max-width: 980px) { .fail-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px) { .fail-grid { grid-template-columns: 1fr; } }
+
   footer { padding: 48px 0 60px; color: var(--muted); font-size: 0.88rem; }
   .foot-inner { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; align-items: center; }
   footer a { color: var(--muted); }
@@ -267,6 +310,7 @@
     .hero { padding: 40px 0 56px; gap: 36px; }
     .glyph { order: -1; }
     .cards { grid-template-columns: 1fr; }
+    .pain-list { grid-template-columns: 1fr; gap: 14px; }
     .dict-cut { display: none; }
     .dict-entry, .dict-entry + .dict-entry { padding: 8px 0; }
     .dict-entry + .dict-entry { border-top: 2px solid var(--kerf); margin-top: 14px; padding-top: 22px; }
@@ -285,6 +329,7 @@
     <nav aria-label="Primary">
       <a href="#name">The name</a>
       <a href="#how">How it works</a>
+      <a href="#safety">In production</a>
       <a href="#services">Services</a>
       <a href="#oss">Open source</a>
       <a class="btn btn-ghost" href="#oss" style="padding:8px 16px">Get the framework</a>
@@ -295,7 +340,7 @@
     <div>
       <p class="eyebrow">.NET application framework + architecture practice</p>
       <h1>Build as one.<br>Ship as <span class="h-many">many</span>.</h1>
-      <p class="lede">Cleavestack scaffolds a <strong>modular monolith</strong> your team can ship this quarter, and enforces the boundaries that let you <strong>extract microservices later</strong>. No rewrite. The exit is built in from the first commit.</p>
+      <p class="lede">Cleavestack scaffolds a <strong>modular monolith</strong> your team can ship this quarter, and enforces the boundaries that let you <strong>extract microservices later</strong>. No rewrite: it is built to split into services from the first commit.</p>
       <div class="btn-row">
         <a class="btn btn-primary" href="#how">Start in 15 minutes</a>
         <a class="btn btn-ghost" href="/start/">Book an assessment</a>
@@ -312,6 +357,21 @@
     </div>
   </div>
 </div>
+
+<div class="wrap"><hr class="kerf-rule" aria-hidden="true"></div>
+
+<section id="pain" aria-labelledby="pain-h">
+  <div class="wrap">
+    <p class="eyebrow">The pain</p>
+    <h2 id="pain-h">Every feature takes longer than the last.</h2>
+    <ul class="pain-list">
+      <li>Every change touches five places.</li>
+      <li>Nobody is sure what it will break.</li>
+      <li>Full regressions. Months to onboard.</li>
+    </ul>
+    <p class="bridge"><span class="b-tests">Your tests check what it does.</span> <span class="b-mmca">MMCA shapes how it's built.</span></p>
+  </div>
+</section>
 
 <div class="wrap"><hr class="kerf-rule" aria-hidden="true"></div>
 
@@ -343,23 +403,26 @@
 <section>
   <div class="wrap">
     <p class="eyebrow">Why teams pick it</p>
-    <h2>The rewrite is the enemy</h2>
-    <p class="section-intro">Microservices on day one distribute a system nobody understands yet. An unstructured monolith collapses into the big ball of mud. Both roads end in a rewrite. Cleavestack is the third road.</p>
+    <h2>Each symptom, answered in the build</h2>
+    <p class="section-intro">Microservices on day one distribute a system nobody understands yet. An unstructured monolith collapses into the big ball of mud. Both roads end in a rewrite. Cleavestack is the third road: one deployable, with the structure enforced where nobody can skip it.</p>
     <div class="cards">
       <div class="card">
-        <span class="k">01 · Monolith speed</span>
-        <h3>A running app in one command</h3>
-        <p>One template scaffolds a warning-free solution: DDD aggregates, CQRS with a decorator pipeline, a transactional outbox, and Aspire orchestration, all wired. Every package ships at one lockstep version.</p>
+        <p class="struck"><span class="sr-only">Answers: </span><s>Every change touches five places</s></p>
+        <span class="k">01 · One home</span>
+        <h3>One home for every feature</h3>
+        <p>The next feature starts from a command, not a blank page. One command adds a whole business area with its own database; another adds a use case, with its command, validator and handler side by side in one folder. Validation, permissions and auditing come from the framework's pipeline.</p>
       </div>
       <div class="card">
+        <p class="struck"><span class="sr-only">Answers: </span><s>Nobody is sure what it will break</s></p>
         <span class="k">02 · Enforced discipline</span>
-        <h3>Boundaries that fail the build</h3>
-        <p>Module isolation is not a convention on a wiki. Architecture fitness tests and a compile-time layer guard reject the violating commit, and an ADR records why every rule exists.</p>
+        <h3>Boundaries the build enforces</h3>
+        <p>Modules meet only through their contracts. A compile-time layer guard and architecture fitness tests fail the build on a shortcut in seconds, whoever wrote it. An AI agent can ignore a prompt. It can't ignore the build.</p>
       </div>
       <div class="card">
-        <span class="k">03 · The exit, built in</span>
-        <h3>Extraction without rewrite</h3>
-        <p>Database-per-module, events through an outbox, transport at the edge, gRPC contracts, JWKS auth. A module becomes its own service by composition change. Proven under live conference traffic on Azure.</p>
+        <p class="struck"><span class="sr-only">Answers: </span><s>Full regressions. Months to onboard.</s></p>
+        <span class="k">03 · One shape</span>
+        <h3>Modules anyone can read</h3>
+        <p>Every module has the same shape, so a change stays where it belongs and a reviewer sees exactly what it touches. A new hire who learns one module can read them all, with an ADR behind every rule and a 41-document onboarding guide to start from.</p>
       </div>
     </div>
   </div>
@@ -369,8 +432,8 @@
   <div class="wrap proof-inner" role="list" aria-label="Proof points">
     <div class="stat" role="listitem"><div class="n">1</div><div class="l">Lockstep version across every package</div></div>
     <div class="stat" role="listitem"><div class="n">0</div><div class="l">Warnings in a fresh scaffold</div></div>
-    <div class="stat" role="listitem"><div class="n">5</div><div class="l">Analyzers at error severity</div></div>
-    <div class="stat" role="listitem"><div class="n">3</div><div class="l">Reference apps, one in production</div></div>
+    <div class="stat" role="listitem"><div class="n">13,000+</div><div class="l">Framework tests on every change</div></div>
+    <div class="stat" role="listitem"><div class="n">2</div><div class="l">Apps in production, on Azure</div></div>
     <div class="stat" role="listitem"><div class="n"><span class="accent">Apache 2.0</span></div><div class="l">Open source, no strings</div></div>
   </div>
 </div>
@@ -404,6 +467,27 @@
 
 <div class="wrap"><hr class="kerf-rule" aria-hidden="true"></div>
 
+<section id="safety" aria-labelledby="safety-h">
+  <div class="wrap">
+    <p class="eyebrow">In production</p>
+    <h2 id="safety-h">Production that protects itself</h2>
+    <p class="section-intro">The failure modes most teams meet in production are closed in the framework's code, not left to a checklist or a code review.</p>
+    <div class="fail-grid">
+      <div class="fail"><span class="k">Ambiguous commit</span><h3>No blind retry</h3><p>When a commit's outcome is unknown, the framework reports it instead of quietly running it again.</p></div>
+      <div class="fail"><span class="k">Lost update</span><h3>412, not an overwrite</h3><p>Guarded updates check the row version: a stale write gets 412, a write with no version gets 428.</p></div>
+      <div class="fail"><span class="k">SQL injection</span><h3>Concatenation won't compile</h3><p>The raw-SQL interface takes interpolated strings only, and a test bans the string-taking methods in module code.</p></div>
+      <div class="fail"><span class="k">Duplicate request</span><h3>A retry replays, never repeats</h3><p>The same idempotency key replays the first response, the inbox skips a redelivered message, and every POST must declare which it is.</p></div>
+      <div class="fail"><span class="k">Probe cascade</span><h3>No restart, no total outage</h3><p>A database outage never restarts a healthy app, and a cache or broker outage never takes every server out of rotation.</p></div>
+      <div class="fail"><span class="k">Error drift</span><h3>Errors are a contract</h3><p>Every failure leaves as a standard Problem Details response, and a test keeps each error code unique to its module.</p></div>
+      <div class="fail"><span class="k">Erasure</span><h3>Deleted means signed out</h3><p>A deleted account's token is refused on its very next request, not whenever it happens to expire.</p></div>
+      <div class="fail"><span class="k">AI tooling</span><h3>No hidden instructions</h3><p>The MCP server won't start if a tool description hides text a reviewer can't see.</p></div>
+    </div>
+    <p class="fail-more"><a href="https://ivanball.github.io/platform.html#failure-modes">The type behind each one, on the platform page &rarr;</a></p>
+  </div>
+</section>
+
+<div class="wrap"><hr class="kerf-rule" aria-hidden="true"></div>
+
 <section id="services">
   <div class="wrap">
     <p class="eyebrow">Services</p>
@@ -413,7 +497,7 @@
       <div class="card offer lead">
         <span class="badge">Start here</span>
         <h3>Cleavestack Assessment</h3>
-        <p>Your .NET estate scored against the public 34-category rubric, on two axes, with cited evidence and a prioritized remediation plan. The same scorecard the framework publishes about itself.</p>
+        <p>Find out where your changes spread, which boundaries leak, and what keeps every release waiting on a full regression. Your .NET estate scored against the public 34-category rubric, on two axes, with cited evidence and a prioritized remediation plan. The same scorecard the framework publishes about itself.</p>
         <span class="price">Fixed fee · 2 weeks</span>
       </div>
       <div class="card offer">

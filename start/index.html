@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#EEEBE5" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#10151D" media="(prefers-color-scheme: dark)">
   <title>Start here: Cleavestack</title>
-  <meta name="description" content="Book a free 30-minute architecture call with Cleavestack, or start free with the open-source MMCA templates for .NET.">
+  <meta name="description" content="Bring the system that is slowing you down: book a free 30-minute architecture call with Cleavestack, or start free with the open-source MMCA templates for .NET.">
   <link rel="canonical" href="https://cleavestack.com/start/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect x='64' y='88' width='168' height='168' rx='20' fill='%232E3A48'/%3E%3Crect x='64' y='280' width='168' height='168' rx='20' fill='%232E3A48'/%3E%3Crect x='256' y='280' width='168' height='168' rx='20' fill='%232E3A48'/%3E%3Crect x='304' y='40' width='168' height='168' rx='20' fill='%23D64C24'/%3E%3C/svg%3E">
   <meta property="og:type" content="website">
@@ -56,6 +56,10 @@
     --line: #D5D0C5;
     --kerf: #D64C24;
     --kerf-soft: rgba(214, 76, 36, 0.14);
+    /* small orange text and button fills: the brand orange is under 4.5:1 on the light ground (WCAG AA), so text uses a deeper step; fills and large type keep --kerf */
+    --kerf-text: #A93A18;
+    --kerf-btn: #A93A18;
+    --on-kerf: #FFF7F2;
     --moss: #35695E;
     --card-shadow: 0 1px 2px rgba(26, 34, 46, 0.06), 0 8px 24px rgba(26, 34, 46, 0.05);
   }
@@ -69,6 +73,9 @@
       --line: #2A3444;
       --kerf: #F06A42;
       --kerf-soft: rgba(240, 106, 66, 0.16);
+      --kerf-text: #F5845F;
+      --kerf-btn: #F06A42;
+      --on-kerf: #10151D;
       --moss: #5FA184;
       --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
     }
@@ -119,7 +126,7 @@
   .eyebrow {
     font-family: 'JetBrains Mono E', monospace;
     font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase;
-    color: var(--kerf); margin: 0 0 18px;
+    color: var(--kerf-text); margin: 0 0 18px;
   }
   h1 {
     font-size: clamp(2.2rem, 4.6vw, 3.3rem);
@@ -135,7 +142,7 @@
     font-weight: 650; font-size: 0.95rem; text-decoration: none;
     border: 1px solid transparent; cursor: pointer;
   }
-  .btn-primary { background: var(--kerf); color: #FFF7F2; }
+  .btn-primary { background: var(--kerf-btn); color: var(--on-kerf); }
   .btn-primary:hover { filter: brightness(1.07); }
   .btn-ghost { border-color: var(--line); color: var(--ink); background: transparent; }
   .btn-ghost:hover { border-color: var(--muted); }
@@ -262,7 +269,7 @@
     <div>
       <p class="eyebrow">Start here</p>
       <h1>Build as one.<br>Ship as <span class="h-many">many</span>.</h1>
-      <p class="lede">Bring your .NET system and the decision you are stuck on: monolith or services, where the <strong>module boundaries</strong> go, or what it would take to <strong>extract one later without a rewrite</strong>. We look at it together.</p>
+      <p class="lede"><strong>Bring the system that's slowing you down.</strong> Every change touches five places, nobody is sure what it will break, or there is a decision you are stuck on: monolith or services, where the <strong>module boundaries</strong> go, or what it would take to <strong>extract one later without a rewrite</strong>. We look at it together.</p>
       <div class="btn-row">
         <a class="btn btn-primary btn-lg js-book" href="mailto:hello@cleavestack.com?subject=Architecture%20call">Book a free 30-minute architecture call</a>
       </div>
