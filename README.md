@@ -32,3 +32,4 @@ They live under `.github/` because GitHub Pages publishes everything else in thi
 - `.github/workflows/indexnow.yml` submits both pages to Bing after each deploy. The `<key>.txt` file at
   the root proves ownership: do not delete it.
 - `robots.txt` allows everyone on purpose, AI search bots included.
+- `googlea0ee71d2797450c7.html` keeps the site verified in Google Search Console: do not delete it.

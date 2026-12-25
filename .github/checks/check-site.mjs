@@ -26,7 +26,7 @@ const problems = [];
 const pages = readdirSync(ROOT, { recursive: true, withFileTypes: true })
   .filter((e) => e.isFile() && e.name.endsWith(".html"))
   .map((e) => path.relative(ROOT, path.join(e.parentPath, e.name)).replaceAll(path.sep, "/"))
-  .filter((p) => !p.startsWith(".") && !p.includes("node_modules/"))
+  .filter((p) => !p.startsWith(".") && !p.includes("node_modules/") && !/^google[0-9a-f]+\.html$/.test(p)) /* the last one is Search Console's proof of ownership, not a page */
   .sort();
 if (!pages.length) throw new Error("no pages found");
 
