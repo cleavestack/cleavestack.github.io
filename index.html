@@ -205,6 +205,7 @@
   }
   .card h3 { margin: 0 0 10px; font-size: 1.08rem; font-weight: 700; letter-spacing: -0.01em; }
   .card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+  .card p a { color: var(--kerf-text); font-weight: 650; }
   .card .k {
     font-family: 'JetBrains Mono E', monospace; font-size: 0.72rem;
     letter-spacing: 0.12em; text-transform: uppercase; color: var(--kerf-text);
@@ -213,8 +214,9 @@
 
   /* ---------- proof band ---------- */
   .proof { background: var(--surface); border-block: 1px solid var(--line); }
-  .proof-inner { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding: 40px 0; }
-  .stat { min-width: 130px; }
+  .proof-inner { display: flex; gap: 24px; padding-block: 40px; }
+  .stat { flex: 1 1 0; min-width: 0; }
+  .stat:last-child { flex: 0 0 auto; }
   .stat .n {
     font-family: 'JetBrains Mono E', monospace; font-variant-numeric: tabular-nums;
     font-size: 2rem; font-weight: 400; color: var(--ink); line-height: 1.1;
@@ -242,8 +244,10 @@
   /* ---------- offers ---------- */
   .offer .price {
     font-family: 'JetBrains Mono E', monospace; font-size: 0.78rem;
-    color: var(--muted); margin-top: 16px; display: block;
+    color: var(--muted); margin: auto 0 16px; padding-top: 16px; display: block;
   }
+  .offer { display: flex; flex-direction: column; align-items: flex-start; }
+  .offer .btn { padding: 9px 16px; font-size: 0.9rem; }
   .offer.lead { border-color: var(--kerf); }
   .offer.wide { grid-column: 1 / -1; }
   .offer.lead .badge {
@@ -309,14 +313,18 @@
   @media (max-width: 820px) {
     .hero, .how, .oss, .dict { grid-template-columns: 1fr; }
     .hero { padding: 40px 0 56px; gap: 36px; }
-    .glyph { order: -1; }
     .cards { grid-template-columns: 1fr; }
     .pain-list { grid-template-columns: 1fr; gap: 14px; }
     .dict-cut { display: none; }
     .dict-entry, .dict-entry + .dict-entry { padding: 8px 0; }
     .dict-entry + .dict-entry { border-top: 2px solid var(--kerf); margin-top: 14px; padding-top: 22px; }
     .oss { padding: 28px 24px; }
-    nav { display: none; }
+    header { flex-wrap: wrap; row-gap: 6px; padding: 18px 0 10px; }
+    nav { flex: 1 0 100%; flex-wrap: wrap; justify-content: space-between; gap: 0 8px; border-top: 1px solid var(--line); }
+    nav a { font-size: 0.82rem; padding: 12px 0; }
+    nav .nav-wide { display: none; }
+    .proof-inner { display: grid; grid-template-columns: 1fr 1fr; }
+    .stat:last-child { grid-column: 1 / -1; }
   }
 </style>
 </head>
@@ -328,22 +336,26 @@
       <span class="w-cleave">cleave</span><span class="w-kerf" aria-hidden="true"></span><span class="w-stack">stack</span>
     </a>
     <nav aria-label="Primary">
-      <a href="#name">The name</a>
+      <a class="nav-wide" href="#name">The name</a>
       <a href="#how">How it works</a>
       <a href="#safety">In production</a>
       <a href="#services">Services</a>
       <a href="#oss">Open source</a>
-      <a class="btn btn-ghost" href="#oss" style="padding:8px 16px">Get the framework</a>
+      <a class="btn btn-ghost nav-wide" href="#oss" style="padding:8px 16px">Get the framework</a>
     </nav>
   </header>
 
+</div>
+
+<main>
+<div class="wrap">
   <div class="hero">
     <div>
       <p class="eyebrow">.NET application framework + architecture practice</p>
       <h1>Build as one.<br>Ship as <span class="h-many">many</span>.</h1>
       <p class="lede">Cleavestack scaffolds a <strong>modular monolith</strong> your team can ship this quarter, and enforces the boundaries that let you <strong>extract microservices later</strong>. No rewrite: it is built to split into services from the first commit.</p>
       <div class="btn-row">
-        <a class="btn btn-primary" href="#how">Start in 15 minutes</a>
+        <a class="btn btn-primary" href="#how">Start with two commands</a>
         <a class="btn btn-ghost" href="/start/">Book an assessment</a>
       </div>
     </div>
@@ -405,25 +417,25 @@
   <div class="wrap">
     <p class="eyebrow">Why teams pick it</p>
     <h2>Each symptom, answered in the build</h2>
-    <p class="section-intro">Microservices on day one distribute a system nobody understands yet. An unstructured monolith collapses into the big ball of mud. Both roads end in a rewrite. Cleavestack is the third road: one deployable, with the structure enforced where nobody can skip it.</p>
+    <p class="section-intro">Microservices on day one distribute a system nobody understands yet. An unstructured monolith collapses into the big ball of mud. Both roads end in a rewrite. Cleavestack is the third road: one deployable, with the structure enforced in the build, where skipping it takes a visible opt-out a reviewer can see.</p>
     <div class="cards">
       <div class="card">
         <p class="struck"><span class="sr-only">Answers: </span><s>Every change touches five places</s></p>
         <span class="k">01 · One home</span>
         <h3>One home for every feature</h3>
-        <p>The next feature starts from a command, not a blank page. One command adds a whole business area with its own database; another adds a use case, with its command, validator and handler side by side in one folder. Validation, permissions and auditing come from the framework's pipeline.</p>
+        <p>The next feature starts from a command, not a blank page. One command adds a whole business area with its own database; another adds a use case, with its command, validator and handler side by side in one folder. Validation and auditing come from the framework; scaffold with sign-in and permissions do too.</p>
       </div>
       <div class="card">
         <p class="struck"><span class="sr-only">Answers: </span><s>Nobody is sure what it will break</s></p>
         <span class="k">02 · Enforced discipline</span>
         <h3>Boundaries the build enforces</h3>
-        <p>Modules meet only through their contracts. A compile-time layer guard and architecture fitness tests fail the build on a shortcut in seconds, whoever wrote it. An AI agent can ignore a prompt. It can't ignore the build.</p>
+        <p>Modules meet only through their contracts. A compile-time layer guard and architecture fitness tests fail the build on a shortcut in seconds, whoever wrote it. An AI agent can ignore a prompt. A red build is harder to argue with.</p>
       </div>
       <div class="card">
         <p class="struck"><span class="sr-only">Answers: </span><s>Full regressions. Months to onboard.</s></p>
         <span class="k">03 · One shape</span>
         <h3>Modules anyone can read</h3>
-        <p>Every module has the same shape, so a change stays where it belongs and a reviewer sees exactly what it touches. A new hire who learns one module can read them all, with an ADR behind every rule and a 41-document onboarding guide to start from.</p>
+        <p>Every scaffolded module has the same shape, so a change stays where it belongs and a reviewer sees exactly what it touches. A new hire who learns one module can read them all, with decision records that explain the why and the framework's own onboarding guide to start from.</p>
       </div>
     </div>
   </div>
@@ -431,9 +443,9 @@
 
 <div class="proof">
   <div class="wrap proof-inner" role="list" aria-label="Proof points">
-    <div class="stat" role="listitem"><div class="n">1</div><div class="l">Lockstep version across every package</div></div>
+    <div class="stat" role="listitem"><div class="n">1</div><div class="l">Lockstep version across all 30 framework packages</div></div>
     <div class="stat" role="listitem"><div class="n">0</div><div class="l">Warnings in a fresh scaffold</div></div>
-    <div class="stat" role="listitem"><div class="n">15,000+</div><div class="l">Framework tests on every change</div></div>
+    <div class="stat" role="listitem"><div class="n">15,000+</div><div class="l">Framework tests on every code change</div></div>
     <div class="stat" role="listitem"><div class="n">2</div><div class="l">Apps in production, on Azure</div></div>
     <div class="stat" role="listitem"><div class="n"><span class="accent">Apache 2.0</span></div><div class="l">Open source, no strings</div></div>
   </div>
@@ -444,13 +456,14 @@
     <p class="eyebrow">How it works</p>
     <h2>From zero to cleaved, three moves</h2>
     <div class="how">
-      <div class="term" aria-label="Terminal example">
+      <div class="term" role="region" aria-label="Terminal example" tabindex="0">
         <span class="p">$</span> dotnet new install MMCA.Templates<br>
         <span class="p">$</span> dotnet new mmca-app -n Contoso.Support \<br>
         &nbsp;&nbsp;&nbsp;&nbsp;--module Orders --aggregate Order<br>
-        <span class="ok">✓</span> 12 projects, 5 layers, 0 warnings<br>
+        <span class="ok">✓</span> 13 projects, 5 layers, 0 warnings<br>
+        <span class="p">$</span> cd Contoso.Support<br>
         <span class="p">$</span> dotnet test --solution Contoso.Support.slnx<br>
-        <span class="ok">✓</span> passed, including the architecture rules<br>
+        <span class="ok">✓</span> 349 tests passed, architecture rules included<br>
         <span class="p">$</span> <span class="c"># years later, when Orders needs to scale:</span><br>
         <span class="p">$</span> <span class="c"># move the module behind the gateway.</span><br>
         <span class="p">$</span> <span class="c"># domain code untouched.</span>
@@ -459,7 +472,7 @@
         <ul class="how-steps">
           <li><span class="mono">01</span><div><h3>Scaffold</h3><p>One command writes the solution: five layers, tests, migrations, local orchestration with SQL Server in a container. Green before you touch it.</p></div></li>
           <li><span class="mono">02</span><div><h3>Build inside the lines</h3><p>Add modules and vertical slices with their own templates. The fitness tests keep every module extractable while the team ships features.</p></div></li>
-          <li><span class="mono">03</span><div><h3>Cleave when ready</h3><p>Promote a module to its own service host behind the gateway. Events keep flowing through the outbox; auth keeps working over JWKS. The domain never hears about it.</p></div></li>
+          <li><span class="mono">03</span><div><h3>Cleave when ready</h3><p>Promote a module to its own service host behind the gateway. Events move onto a broker through the outbox, and the other services validate tokens over JWKS. The domain code does not change.</p></div></li>
         </ul>
       </div>
     </div>
@@ -474,14 +487,14 @@
     <h2 id="safety-h">Production that protects itself</h2>
     <p class="section-intro">The failure modes most teams meet in production are closed in the framework's code, not left to a checklist or a code review.</p>
     <div class="fail-grid">
-      <div class="fail"><span class="k">Ambiguous commit</span><h3>No blind retry</h3><p>When a commit's outcome is unknown, the framework reports it instead of quietly running it again.</p></div>
+      <div class="fail"><span class="k">Ambiguous commit</span><h3>No blind retry</h3><p>When a transaction's commit outcome is unknown, the framework reports it instead of quietly running it again.</p></div>
       <div class="fail"><span class="k">Lost update</span><h3>412, not an overwrite</h3><p>Guarded updates check the row version: a stale write gets 412, a write with no version gets 428.</p></div>
       <div class="fail"><span class="k">SQL injection</span><h3>Concatenation won't compile</h3><p>The raw-SQL interface takes interpolated strings only, and a test bans the string-taking methods in module code.</p></div>
-      <div class="fail"><span class="k">Duplicate request</span><h3>A retry replays, never repeats</h3><p>The same idempotency key replays the first response, the inbox skips a redelivered message, and every POST must declare which it is.</p></div>
+      <div class="fail"><span class="k">Duplicate request</span><h3>A retry replays the answer</h3><p>The same idempotency key replays the first successful response, the inbox skips a redelivered message, and every POST must declare which it is.</p></div>
       <div class="fail"><span class="k">Probe cascade</span><h3>No restart, no total outage</h3><p>A database outage never restarts a healthy app, and a cache or broker outage never takes every server out of rotation.</p></div>
-      <div class="fail"><span class="k">Error drift</span><h3>Errors are a contract</h3><p>Every failure leaves as a standard Problem Details response, and a test keeps each error code unique to its module.</p></div>
-      <div class="fail"><span class="k">Erasure</span><h3>Deleted means signed out</h3><p>A deleted account's token is refused on its very next request, not whenever it happens to expire.</p></div>
-      <div class="fail"><span class="k">AI tooling</span><h3>No hidden instructions</h3><p>The MCP server won't start if a tool description hides text a reviewer can't see.</p></div>
+      <div class="fail"><span class="k">Error drift</span><h3>Errors are a contract</h3><p>Every handler failure and unhandled exception leaves as a standard Problem Details response, and a test keeps every error code unique.</p></div>
+      <div class="fail"><span class="k">Erasure</span><h3>Deleted means signed out</h3><p>A deleted account's token is refused on its next request. If the check itself is down, the token's short lifetime is the limit.</p></div>
+      <div class="fail"><span class="k">AI tooling</span><h3>No hidden instructions</h3><p>The MCP server won't start if a tool description hides text a reviewer can't see, or a tool hasn't declared who may call it.</p></div>
     </div>
     <p class="fail-more"><a href="https://ivanball.github.io/platform.html#failure-modes">The type behind each one, on the platform page &rarr;</a></p>
   </div>
@@ -500,21 +513,25 @@
         <h3>Cleavestack Assessment</h3>
         <p>Find out where your changes spread, which boundaries leak, and what keeps every release waiting on a full regression. Your .NET estate scored against the public 34-category rubric, on two axes, with cited evidence and a prioritized remediation plan. The same scorecard the framework publishes about itself.</p>
         <span class="price">Fixed fee · 2 weeks</span>
+        <a class="btn btn-primary" href="/start/">Book an assessment call</a>
       </div>
       <div class="card offer">
         <h3>Cleavestack Workshop</h3>
         <p>DDD, Clean Architecture, and CQRS taught hands-on: your engineers build a real module end to end on the framework, and leave with it running.</p>
         <span class="price">Fixed fee · 2-3 days, on site or remote</span>
+        <a class="btn btn-ghost" href="/start/">Plan a workshop</a>
       </div>
       <div class="card offer">
         <h3>Cleavestack Advisory</h3>
         <p>Embedded architecture guidance: adopt the framework, shape modules on real domain boundaries, and run your first extraction with a hand on the rail.</p>
         <span class="price">Retainer or time and materials</span>
+        <a class="btn btn-ghost" href="/start/">Talk about advisory</a>
       </div>
       <div class="card offer wide">
         <h3>Cleavestack AI Delivery</h3>
-        <p>Put AI agents to work on your codebase without losing control of it. Context files and skills that teach the agent your architecture, hooks that refuse the actions that must never happen, fitness tests that turn your conventions into build failures, and verifier agents that check the work before a person approves it. The same guardrails govern every change to the framework. <a href="https://ivanball.github.io/ai.html">See how it works</a>.</p>
+        <p>Put AI agents to work on your codebase without losing control of it. Context files and skills that teach the agent your architecture, hooks that refuse the actions that must never happen, fitness tests that turn your conventions into build failures, and verifier agents that check the work before a person approves it. The framework itself is built with the same guardrails. <a href="https://ivanball.github.io/ai.html">See how it works</a>.</p>
         <span class="price">Fixed fee · Workshop day, then the guardrails set up in your repo</span>
+        <a class="btn btn-ghost" href="/start/">Talk about AI delivery</a>
       </div>
     </div>
   </div>
@@ -526,7 +543,7 @@
       <div>
         <p class="eyebrow">Open source</p>
         <h2>Powered by MMCA</h2>
-        <p>Cleavestack is the commercial home of <strong>MMCA</strong>, the open-source modular monolith framework for .NET. Everything the services teach is public: the packages, the reference apps, the ADRs, and the scorecards that grade them.</p>
+        <p>Cleavestack is the commercial home of <strong>MMCA</strong>, the open-source modular monolith framework for .NET. The packages, the starter reference app, the ADRs, and the scorecards that grade the framework and both production apps are public.</p>
         <div class="btn-row">
           <a class="btn btn-primary" href="https://github.com/ivanball/MMCA.Common">MMCA.Common on GitHub</a>
           <a class="btn btn-ghost" href="https://ivanball.github.io/docs/">Read the reference library</a>
@@ -534,14 +551,15 @@
       </div>
       <ul class="oss-facts">
         <li><span class="tick">✓</span> Every package on nuget.org, credential-free install</li>
-        <li><span class="tick">✓</span> Three reference apps, from minimal seed to four-service production deploy</li>
-        <li><span class="tick">✓</span> An ADR behind every pattern: the why, written down</li>
+        <li><span class="tick">✓</span> Three reference apps: a public starter, plus two in production, one split into four services</li>
+        <li><span class="tick">✓</span> Architecture decision records: the why, written down</li>
         <li><span class="tick">✓</span> Public architecture scorecards, gaps included</li>
-        <li><span class="tick">✓</span> .NET 10, C# 14, Aspire, EF Core, Blazor, MAUI</li>
+        <li><span class="tick">✓</span> .NET 10 and .NET 11, C# 15, Aspire, EF Core, Blazor, MAUI</li>
       </ul>
     </div>
   </div>
 </section>
+</main>
 
 <footer>
   <div class="wrap foot-inner">
