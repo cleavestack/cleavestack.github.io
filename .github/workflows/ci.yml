@@ -1,0 +1,42 @@
+name: CI
+
+# A push to main publishes cleavestack.com at once, so a problem has to be caught
+# on the pull request.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  site:
+    name: Links, accessibility, phone width
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: .github/checks
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: .github/checks/package-lock.json
+
+      - run: npm ci
+
+      - name: Check every page
+        run: npm test
+
+      # Reports but never fails: other sites break for reasons outside this repo.
+      - name: Check outbound links (advisory)
+        continue-on-error: true
+        run: npm run external
