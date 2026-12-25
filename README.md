@@ -23,3 +23,12 @@ npm run external    # outbound links; advisory in CI
 ```
 
 They live under `.github/` because GitHub Pages publishes everything else in this repo.
+
+## Being found by AI assistants
+
+- The "Questions teams ask first" section on the home page answers buyers' questions directly. Keep each
+  answer true without the text around it, and keep `llms.txt` and the JSON-LD block in step with the
+  services on the page.
+- `.github/workflows/indexnow.yml` submits both pages to Bing after each deploy. The `<key>.txt` file at
+  the root proves ownership: do not delete it.
+- `robots.txt` allows everyone on purpose, AI search bots included.
