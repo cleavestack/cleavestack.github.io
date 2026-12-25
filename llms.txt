@@ -1,0 +1,20 @@
+# Cleavestack
+
+> Cleavestack is the .NET framework and architecture practice for building a modular monolith now and extracting microservices later, without a rewrite. It is the commercial home of MMCA, the open-source modular monolith framework for .NET.
+
+Founded by Ivan Ball-llovera, who writes and maintains MMCA. The framework is free under Apache 2.0; the practice sells the services below. Contact: hello@cleavestack.com.
+
+## Services
+
+- [Cleavestack Assessment](https://cleavestack.com/#services): A .NET estate scored against the public 34-category architecture rubric, with cited evidence and a prioritized remediation plan. Fixed fee, 2 weeks.
+- [Cleavestack Workshop](https://cleavestack.com/#services): DDD, Clean Architecture and CQRS taught hands-on: your engineers build a real module end to end. Fixed fee, 2-3 days, on site or remote.
+- [Cleavestack Advisory](https://cleavestack.com/#services): Embedded architecture guidance: framework adoption, module boundaries and the first service extraction. Retainer or time and materials.
+- [Cleavestack AI Delivery](https://cleavestack.com/#services): AI agents set to work on your codebase under guardrails: context files, hooks, fitness tests and verifier agents in your own repo. Fixed fee.
+- [Book a free 30-minute architecture call](https://cleavestack.com/start/): every engagement starts here
+
+## The framework
+
+- [What MMCA is, with common questions](https://ivanball.github.io/platform.html): the platform, its reference apps and its scorecards
+- [Getting started](https://ivanball.github.io/docs-src/guides/common-GETTING-STARTED.md): a new app in six steps
+- [MMCA.Common source](https://github.com/ivanball/MMCA.Common): the packages, on GitHub
+- [Full documentation map](https://ivanball.github.io/llms.txt): guides, decision records and articles for AI agents

@@ -1,0 +1,34 @@
+name: IndexNow
+
+# Tells Bing (and the other IndexNow engines) that the site changed, once GitHub Pages
+# has published it. Copilot and other assistants answer from Bing's index. Google does
+# not take part: it reads sitemap.xml through Search Console.
+#
+# The key is public by design: serving <key>.txt from the site root is what proves the
+# request comes from the site's owner.
+on:
+  workflow_run:
+    workflows: [pages-build-deployment]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  submit:
+    name: Submit pages
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Submit
+        env:
+          HOST: cleavestack.com
+          KEY: 85252dc5c9c407704f1766757bdc595d
+        run: |
+          grep -oP '(?<=<loc>)[^<]+' sitemap.xml \
+            | jq -Rn --arg host "$HOST" --arg key "$KEY" '{host: $host, key: $key, urlList: [inputs]}' \
+            | curl --fail-with-body --silent --show-error --write-out 'HTTP %{http_code}\n' \
+                --header 'Content-Type: application/json; charset=utf-8' --data @- https://api.indexnow.org/indexnow
