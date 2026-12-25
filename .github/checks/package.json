@@ -1,0 +1,18 @@
+{
+  "name": "cleavestack-site-checks",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Link, accessibility and phone-width checks for cleavestack.com. Run: npm install && npm test",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node check-site.mjs",
+    "external": "node check-site.mjs --external"
+  },
+  "devDependencies": {
+    "axe-core": "^4.12.1",
+    "puppeteer": "^25.3.0"
+  }
+}

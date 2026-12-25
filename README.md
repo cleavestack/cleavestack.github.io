@@ -11,3 +11,15 @@ when a visitor first presses a booking button.
 
 Brand source of truth: the Cleavestack brand book (positioning, messaging, verbal and visual
 identity) in the private workspace at `Personal/Cleavestack/Cleavestack-Brand.md`.
+
+## Checks
+
+CI runs on every pull request: local links and anchors, WCAG 2.1 AA in light and dark, and no
+sideways scrolling on a phone. To run the same checks locally:
+
+```bash
+cd .github/checks && npm install && npm test
+npm run external    # outbound links; advisory in CI
+```
+
+They live under `.github/` because GitHub Pages publishes everything else in this repo.
