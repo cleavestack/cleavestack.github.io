@@ -27,7 +27,8 @@
     BOOKING LINK: the ONLY value to fill in when the Cal.com event exists.
     Set CAL_LINK to the Cal.com path without the host, for example "cleavestack/architecture-call".
     While it is "", every booking button stays a mailto to hello@cleavestack.com.
-    Once it is set, the official Cal.com popup embed (app.cal.com/embed/embed.js) loads and opens on click.
+    Once it is set, the official Cal.com popup embed (app.cal.com/embed/embed.js) is
+    fetched on the first booking click and opens then; nothing is requested from Cal.com before that.
   -->
   <script>window.CAL_LINK = "ivan-ball-llovera/architecture-call";</script>
 
@@ -197,7 +198,7 @@
   .section-intro { color: var(--muted); max-width: 42em; margin: 0 0 36px; }
 
   /* ---------- ladder ---------- */
-  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
   .card {
     background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
     padding: 26px 24px; box-shadow: var(--card-shadow);
@@ -240,7 +241,10 @@
     .hero { padding: 32px 0 48px; gap: 32px; }
     .cards { grid-template-columns: 1fr; }
     .free { padding: 28px 20px; gap: 28px; }
-    nav { display: none; }
+    header { flex-wrap: wrap; row-gap: 6px; padding: 18px 0 10px; }
+    nav { flex: 1 0 100%; flex-wrap: wrap; justify-content: space-between; gap: 0 8px; border-top: 1px solid var(--line); }
+    nav a { font-size: 0.82rem; padding: 12px 0; }
+    nav .nav-wide { display: none; }
   }
   @media (max-width: 420px) {
     .wrap { padding: 0 16px; }
@@ -260,11 +264,14 @@
       <a href="/#how">How it works</a>
       <a href="/#services">Services</a>
       <a href="/#oss">Open source</a>
-      <a class="btn btn-ghost js-book" href="mailto:hello@cleavestack.com?subject=Architecture%20call" style="padding:8px 16px">Book a call</a>
+      <a class="btn btn-ghost js-book nav-wide" href="mailto:hello@cleavestack.com?subject=Architecture%20call" style="padding:8px 16px">Book a call</a>
     </nav>
   </header>
 
-  <main>
+</div>
+
+<main>
+<div class="wrap">
   <div class="hero">
     <div>
       <p class="eyebrow">Start here</p>
@@ -273,7 +280,7 @@
       <div class="btn-row">
         <a class="btn btn-primary btn-lg js-book" href="mailto:hello@cleavestack.com?subject=Architecture%20call">Book a free 30-minute architecture call</a>
       </div>
-      <p class="cta-note">Free, 30 minutes, engineer to engineer.</p>
+      <p class="cta-note">Free, 30 minutes, engineer to engineer. The calendar loads from Cal.com only when you press a booking button.</p>
     </div>
 
     <!--
@@ -297,7 +304,6 @@
       </div>
     </figure>
   </div>
-  </main>
 </div>
 
 <div class="wrap"><hr class="kerf-rule" aria-hidden="true"></div>
@@ -326,6 +332,12 @@
         <p>Embedded architecture guidance: shape modules on real domain boundaries and run your first extraction with a hand on the rail.</p>
         <a class="btn btn-ghost js-book" href="mailto:hello@cleavestack.com?subject=Architecture%20call">Ask about Advisory</a>
       </div>
+      <div class="card">
+        <span class="k">04 &middot; Equip</span>
+        <h3>Cleavestack AI Delivery</h3>
+        <p>Put AI agents to work on your codebase with the guardrails set up in your own repo: context files, hooks, fitness tests, and verifiers that check the work before a person approves it.</p>
+        <a class="btn btn-ghost js-book" href="mailto:hello@cleavestack.com?subject=Architecture%20call">Ask about AI Delivery</a>
+      </div>
     </div>
   </div>
 </section>
@@ -336,20 +348,23 @@
       <div>
         <p class="eyebrow">Or start free</p>
         <h2>Scaffold it yourself</h2>
-        <p>MMCA, the framework behind Cleavestack, is open source under Apache 2.0. Two commands give you a running modular monolith with the boundaries already enforced.</p>
+        <p>MMCA, the framework behind Cleavestack, is open source under Apache 2.0. Two commands give you a complete modular monolith with the boundaries already enforced. A third runs it, with Docker for the database.</p>
         <div class="btn-row">
           <a class="btn btn-primary" href="https://github.com/ivanball/MMCA.Common">MMCA.Common on GitHub</a>
           <a class="btn btn-ghost" href="https://ivanball.github.io/docs/">Read the docs</a>
         </div>
       </div>
-      <div class="term" aria-label="Terminal example">
+      <div class="term" role="region" aria-label="Terminal example" tabindex="0">
         <span class="p">$</span> dotnet new install MMCA.Templates<br>
         <span class="p">$</span> dotnet new mmca-app -n Contoso.Support<br>
+        <span class="p">$</span> cd Contoso.Support<br>
+        <span class="p">$</span> dotnet test --solution Contoso.Support.slnx<br>
         <span class="p">$</span> <span class="c"># green before you touch it.</span>
       </div>
     </div>
   </div>
 </section>
+</main>
 
 <footer>
   <div class="wrap foot-inner">
@@ -364,21 +379,25 @@
     var link = (window.CAL_LINK || "").trim();
     if (!link) return; // no Cal.com link yet: the mailto hrefs stay as they are
     var ns = "architecture-call";
-    var config = '{"layout":"month_view"}';
     document.querySelectorAll(".js-book").forEach(function (el) {
       el.setAttribute("href", "https://cal.com/" + link);
-      el.setAttribute("data-cal-link", link);
-      el.setAttribute("data-cal-namespace", ns);
-      el.setAttribute("data-cal-config", config);
-      // The embed opens its popup from a document-level click listener but does not cancel the
-      // anchor's own navigation, so without this the page leaves for cal.com. The href stays as the
-      // fallback when scripts are blocked.
-      el.addEventListener("click", function (e) { e.preventDefault(); });
+      // The href stays as the fallback when scripts are blocked, and for a new-tab click.
+      el.addEventListener("click", function (e) {
+        if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+        e.preventDefault();
+        load();
+        Cal.ns[ns]("modal", { calLink: link, config: { layout: "month_view" } });
+      });
     });
+    var loaded = false;
+    function load() {
+      if (loaded) return;
+      loaded = true;
     // Official Cal.com embed loader (app.cal.com/embed/embed.js), popup on element click.
-    (function (C, A, L) { var p = function (a, ar) { a.q.push(ar); }; var d = C.document; C.Cal = C.Cal || function () { var cal = C.Cal; var ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { var api = function () { p(api, arguments); }; var namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+    (function (C, A, L) { var p = function (a, ar) { a.q.push(ar); }; var d = C.document; C.Cal = C.Cal || function () { var cal = C.Cal; var ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; var s = d.head.appendChild(d.createElement("script")); s.onerror = function () { C.location.href = "https://cal.com/" + link; }; s.src = A; cal.loaded = true; } if (ar[0] === L) { var api = function () { p(api, arguments); }; var namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
     Cal("init", ns, { origin: "https://app.cal.com" });
     Cal.ns[ns]("ui", { hideEventTypeDetails: false, layout: "month_view" });
+    }
   })();
 </script>
 
